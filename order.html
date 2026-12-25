@@ -11,23 +11,23 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{
-    --kirmizi:#9a7a43; --pirinc:#b8955a; --koyu:#14110f; --krem:#f4eee4; --bej:rgba(42,36,32,.14); --kagit:#fbf8f2;
-    --yesil:#b8955a; --yesil-koyu:#9a7a43; --gri:#6e645a; --metin:#2a2420; --radius:0;
+    --kirmizi:#8c1d22; --pirinc:#8c1d22; --koyu:#7a1a1f; --krem:#fbf8f3; --bej:rgba(43,38,36,.13); --kagit:#ffffff;
+    --yesil:#8c1d22; --yesil-koyu:#6e1519; --gri:#675e57; --metin:#2b2624; --ahsap-acik:#e9c79f; --radius:0;
     --f-baslik:"Cormorant Garamond",Georgia,serif; --f-metin:"Jost","Helvetica Neue",Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:var(--f-metin);font-weight:300;background:var(--krem);color:var(--metin);padding-bottom:110px;line-height:1.6;font-variant-numeric:lining-nums}
+  body{font-family:var(--f-metin);font-weight:400;background:var(--krem);color:var(--metin);padding-bottom:110px;line-height:1.6;font-variant-numeric:lining-nums}
   a{color:inherit}
   b,strong{font-weight:500}
 
   header{background:var(--koyu);color:#ece4d6;padding:14px 16px;text-align:center;position:sticky;top:0;z-index:50;height:76px;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid rgba(236,228,214,.14)}
   header h1{font-family:var(--f-baslik);font-weight:600;font-size:1.45rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.1}
-  header p{font-size:.62rem;letter-spacing:.36em;text-transform:uppercase;color:var(--pirinc);margin-top:5px}
-  header a.geri{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:#a59b8d}
-  header a.geri:hover{color:var(--pirinc)}
+  header p{font-size:.62rem;letter-spacing:.36em;text-transform:uppercase;color:var(--ahsap-acik);margin-top:5px}
+  header a.geri{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:#ead6d2}
+  header a.geri:hover{color:var(--ahsap-acik)}
   @media(max-width:480px){header a.geri{font-size:0}header a.geri::before{content:"←";font-size:1.3rem;letter-spacing:0}}
 
-  .uyari{background:#1d1916;color:#ece4d6;text-align:center;padding:10px;font-size:.85rem;display:none}
+  .uyari{background:#63151a;color:#ece4d6;text-align:center;padding:10px;font-size:.85rem;display:none}
   .uyari.goster{display:block}
 
   nav.kategoriler{display:flex;gap:26px;overflow-x:auto;padding:16px 20px;position:sticky;top:76px;background:var(--krem);z-index:40;scrollbar-width:none;border-bottom:1px solid var(--bej);justify-content:safe center}
@@ -58,7 +58,7 @@
   @media(max-width:480px){.icecek-liste{grid-template-columns:1fr}}
 
   .aksiyon{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
-  .btn{font-family:var(--f-metin);border:1px solid var(--pirinc);background:var(--pirinc);color:var(--koyu);padding:11px 18px;font-weight:500;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+  .btn{font-family:var(--f-metin);border:1px solid var(--pirinc);background:var(--pirinc);color:#fff;padding:11px 18px;font-weight:500;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
   .btn-kirmizi:hover{background:var(--kirmizi);border-color:var(--kirmizi)}
   .btn-cizgi{background:transparent;color:var(--metin);border-color:var(--metin)}
   .btn-cizgi:hover{color:var(--kirmizi);border-color:var(--kirmizi)}
@@ -73,7 +73,7 @@
 
   .sepet-bar{position:fixed;bottom:0;left:0;right:0;background:var(--koyu);color:#ece4d6;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:60;transform:translateY(110%);transition:.25s;border-top:1px solid rgba(236,228,214,.14)}
   .sepet-bar.goster{transform:translateY(0)}
-  .sepet-bar .ozet small{display:block;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:#a59b8d}
+  .sepet-bar .ozet small{display:block;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:#ead6d2}
   .sepet-bar .ozet b{font-family:var(--f-baslik);font-weight:600;font-size:1.5rem}
 
   .panel-arka{position:fixed;inset:0;background:rgba(20,17,15,.65);z-index:70;display:none;align-items:flex-end;justify-content:center}

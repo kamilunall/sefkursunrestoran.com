@@ -1,23 +1,32 @@
 /* Şef Kurşun Restoran – ortak stil
-   Koyu zemin, fildişi metin, pirinç vurgu; zarif serif başlıklar. */
+   Renkler dükkânın kendisinden: bordo tabela, beyaz cephe ve mermer zemin,
+   ahşap masalar, adaçayı yeşili duvar. Serif başlıklar tabeladaki yazıyla uyumlu. */
 
 :root {
-  --gece: #14110f;
-  --gece-2: #1d1916;
-  --fildisi: #f4eee4;
-  --fildisi-2: #ebe3d6;
-  --metin: #2a2420;
-  --metin-soluk: #6e645a;
-  --acik: #ece4d6;
-  --acik-soluk: #a59b8d;
-  --pirinc: #b8955a;
-  --pirinc-koyu: #9a7a43;
-  --bordo: #7a1f1f;
-  --cizgi-koyu: rgba(236, 228, 214, .14);
-  --cizgi-acik: rgba(42, 36, 32, .14);
+  --gece: #7a1a1f;          /* tabela bordosu: üst şerit, alt bilgi */
+  --gece-2: #63151a;
+  --fildisi: #fbf8f3;       /* beyaz cephe, mermer zemin */
+  --fildisi-2: #e6eadf;     /* adaçayı yeşili duvar, açık tonu */
+  --metin: #2b2624;
+  --metin-soluk: #675e57;
+  --acik: #fffaf3;
+  --acik-soluk: #ead6d2;
+  --pirinc: #8c1d22;        /* vurgu: açık zeminde bordo */
+  --pirinc-koyu: #6e1519;
+  --ahsap: #b5834f;         /* masa ve sandalye ahşabı */
+  --adacayi: #6d7c5b;
+  --bordo: #8c1d22;
+  --cizgi-koyu: rgba(255, 250, 243, .22);
+  --cizgi-acik: rgba(43, 38, 36, .13);
 
   --f-baslik: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --f-metin: "Jost", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Bordo zemin üzerinde vurgu rengi ahşap tonuna döner */
+.site-ust, .site-alt, .duyuru {
+  --pirinc: #e9c79f;
+  --pirinc-koyu: #f4dcbd;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,7 +36,7 @@ body {
   background: var(--fildisi);
   color: var(--metin);
   font-family: var(--f-metin);
-  font-weight: 300;
+  font-weight: 400;
   font-size: 17px;
   line-height: 1.75;
   font-variant-numeric: lining-nums;
@@ -62,18 +71,19 @@ strong, b { font-weight: 500; }
   gap: 14px;
   color: var(--pirinc);
 }
-.susleme::before, .susleme::after { content: ""; height: 1px; width: 48px; background: currentColor; opacity: .6; }
+.susleme::before, .susleme::after { content: ""; height: 1px; width: 48px; background: var(--ahsap); }
 .susleme span { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid currentColor; }
 
 /* ---------- ÜST ---------- */
 .site-ust {
-  position: absolute;
-  left: 0; right: 0;
+  position: sticky;
+  top: 0;
   z-index: 100;
   color: var(--acik);
+  background: var(--gece);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .08);
 }
-.site-ust.dolu { position: sticky; background: var(--gece); border-bottom: 1px solid var(--cizgi-koyu); }
-.site-ust .kap { display: flex; align-items: center; gap: 36px; min-height: 92px; }
+.site-ust .kap { display: flex; align-items: center; gap: 36px; min-height: 84px; }
 .marka { text-decoration: none; margin-right: auto; line-height: 1.1; }
 .marka b {
   display: block;
@@ -112,20 +122,22 @@ strong, b { font-weight: 500; }
   padding: 16px 30px;
   border: 1px solid var(--pirinc);
   background: var(--pirinc);
-  color: var(--gece);
+  color: #fff;
   cursor: pointer;
   transition: background .2s, color .2s, border-color .2s;
   line-height: 1.2;
 }
 .dugme:hover { background: var(--pirinc-koyu); border-color: var(--pirinc-koyu); }
 .dugme svg { width: 18px; height: 18px; flex-shrink: 0; }
+.site-ust .dugme:not(.dugme-cizgi), .site-alt .dugme:not(.dugme-cizgi) { color: var(--gece); }
 .dugme-cizgi { background: transparent; color: inherit; border-color: currentColor; }
 .dugme-cizgi:hover { background: transparent; color: var(--pirinc); border-color: var(--pirinc); }
 .dugme-kucuk { padding: 11px 20px; font-size: .72rem; }
 
 /* ---------- BÖLÜMLER ---------- */
-.koyu { background: var(--gece); color: var(--acik); }
-.koyu .soluk { color: var(--acik-soluk); }
+/* "koyu" bölümler artık dükkân duvarı gibi adaçayı yeşili bir şerit */
+.koyu { background: var(--fildisi-2); color: var(--metin); --cizgi-koyu: rgba(43, 38, 36, .15); }
+.koyu .soluk { color: var(--metin-soluk); }
 .soluk { color: var(--metin-soluk); }
 .bolum { padding: 120px 0; }
 
@@ -149,7 +161,7 @@ strong, b { font-weight: 500; }
 .duyuru a { color: var(--pirinc); text-underline-offset: 3px; white-space: nowrap; }
 
 /* ---------- ALT ---------- */
-.site-alt { background: var(--gece); color: var(--acik); padding: 90px 0 110px; font-size: .92rem; }
+.site-alt { background: var(--gece); color: var(--acik); padding: 80px 0 100px; font-size: .92rem; }
 .site-alt .kap { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
 .site-alt .marka b { font-size: 1.8rem; }
 .site-alt h4 { font-size: .7rem; font-weight: 400; letter-spacing: .3em; text-transform: uppercase; color: var(--pirinc); margin-bottom: 14px; }
@@ -160,12 +172,13 @@ strong, b { font-weight: 500; }
 
 /* Sağ alttaki sipariş düğmesi */
 .wa-sabit { position: fixed; right: 22px; bottom: 22px; z-index: 200; text-decoration: none; }
-.wa-sabit .dugme { box-shadow: 0 10px 30px rgba(0,0,0,.25); padding: 14px 22px; }
+.wa-sabit .dugme { box-shadow: 0 8px 24px rgba(60, 20, 20, .25); padding: 14px 22px; }
 
 @media (max-width: 860px) {
   body { font-size: 16px; }
   .kap { padding: 0 20px; }
   .bolum { padding: 80px 0; }
+  .site-ust { position: relative; }
   .site-ust .kap { flex-wrap: wrap; gap: 0 16px; min-height: 0; padding-top: 16px; padding-bottom: 6px; }
   .marka b { font-size: 1.3rem; }
   .menu-linkler { order: 3; width: 100%; gap: 22px; overflow-x: auto; padding: 12px 0 6px; scrollbar-width: none; }
