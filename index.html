@@ -13,34 +13,34 @@
     /* GİRİŞ */
     .giris {
       background:
-        radial-gradient(ellipse at 70% 30%, rgba(184,149,90,.10), transparent 60%),
-        var(--gece);
-      color: var(--acik);
-      min-height: 92vh;
+        linear-gradient(180deg, rgba(230,234,223,.0) 0%, rgba(230,234,223,.55) 100%),
+        var(--fildisi);
+      color: var(--metin);
       display: flex;
       align-items: center;
-      padding: 150px 0 110px;
+      padding: 96px 0 90px;
       position: relative;
       overflow: hidden;
+      border-bottom: 1px solid var(--cizgi-acik);
     }
     .giris::after {
       content: "";
       position: absolute;
-      inset: 112px 28px 28px;
-      border: 1px solid var(--cizgi-koyu);
+      inset: 24px 28px;
+      border: 1px solid var(--cizgi-acik);
       pointer-events: none;
     }
     .giris .kap { text-align: center; position: relative; z-index: 1; }
-    .giris .susleme { justify-content: center; margin: 0 auto 30px; }
-    .giris h1 { font-size: clamp(3rem, 7.4vw, 6.2rem); margin: 22px auto 30px; max-width: 14ch; }
-    .giris .ozet { max-width: 56ch; margin: 0 auto 46px; color: var(--acik-soluk); font-size: 1.08rem; }
+    .giris .susleme { justify-content: center; margin: 0 auto 26px; }
+    .giris h1 { font-size: clamp(2.8rem, 6.4vw, 5.4rem); margin: 18px auto 26px; max-width: 14ch; }
+    .giris .ozet { max-width: 56ch; margin: 0 auto 40px; color: var(--metin-soluk); font-size: 1.08rem; }
     .giris .dugmeler { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
     .giris .adres-not {
-      margin-top: 70px;
+      margin-top: 56px;
       font-size: .74rem;
       letter-spacing: .26em;
       text-transform: uppercase;
-      color: var(--acik-soluk);
+      color: var(--metin-soluk);
     }
     .giris .adres-not b { color: var(--pirinc); font-weight: 400; }
 
@@ -59,11 +59,11 @@
     /* ŞEF */
     .sef .kap { display: grid; grid-template-columns: 340px 1fr; gap: 90px; align-items: center; }
     .sef figure { position: relative; }
-    .sef figure::before { content: ""; position: absolute; inset: -16px 16px 16px -16px; border: 1px solid var(--pirinc); opacity: .55; }
+    .sef figure::before { content: ""; position: absolute; inset: -16px 16px 16px -16px; border: 1px solid var(--ahsap); }
     .sef figure img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
     .sef blockquote { font-family: var(--f-baslik); font-style: italic; font-weight: 400; font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.25; margin: 20px 0 30px; }
-    .sef .imza { font-size: .76rem; letter-spacing: .26em; text-transform: uppercase; color: var(--acik-soluk); }
-    .sef .imza b { display: block; color: var(--acik); font-weight: 400; letter-spacing: .2em; margin-bottom: 4px; }
+    .sef .imza { font-size: .76rem; letter-spacing: .26em; text-transform: uppercase; color: var(--metin-soluk); }
+    .sef .imza b { display: block; color: var(--metin); font-weight: 500; letter-spacing: .2em; margin-bottom: 4px; }
     .sef p.soluk { margin-top: 26px; max-width: 54ch; }
     .sef a.ok { display: inline-block; margin-top: 30px; color: var(--pirinc); font-size: .76rem; letter-spacing: .24em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--pirinc); padding-bottom: 4px; }
 
@@ -76,9 +76,9 @@
     .bilgi a { color: var(--bordo); text-underline-offset: 4px; }
 
     @media (max-width: 860px) {
-      .giris { min-height: 0; padding: 140px 0 80px; }
-      .giris::after { inset: 120px 12px 12px; }
-      .giris .adres-not { margin-top: 50px; line-height: 2; }
+      .giris { padding: 72px 0 64px; }
+      .giris::after { inset: 12px; }
+      .giris .adres-not { margin-top: 44px; line-height: 2; }
       .uclu, .bilgi .fis { grid-template-columns: 1fr; }
       .uclu article { padding: 34px 6px 20px; }
       .uclu article + article { border-left: 0; border-top: 1px solid var(--cizgi-acik); }
